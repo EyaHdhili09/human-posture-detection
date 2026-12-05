@@ -1,0 +1,47 @@
+digraph G {
+  rankdir=TB; splines=ortho; nodesep=0.3; ranksep=0.35; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#555555", penwidth=1.2];
+  edge [color="#666666", arrowsize=0.7];
+  labelloc=t; fontname="Helvetica-Bold"; fontsize=16;
+  label="Architecture de YOLOv8n-pose (entrée 640×640, 3,3 M paramètres, 9,2 GFLOPs)\n ";
+
+  input [label="Image RGB\n640 × 640 × 3\n(letterbox)", fillcolor="#EEEEEE"];
+
+  subgraph cluster_bb { label="BACKBONE — CSPDarknet (extraction de caractéristiques)"; style="rounded,dashed"; color="#3B6FB6"; fontcolor="#3B6FB6"; fontsize=12;
+    node [fillcolor="#DCE8F7"];
+    b0 [label="Conv 3×3 s2\n320×320×16"];
+    b1 [label="Conv s2 + C2f\n160×160×32"];
+    b2 [label="Conv s2 + C2f ×2\n80×80×64\n= P3 (stride 8)"];
+    b3 [label="Conv s2 + C2f ×2\n40×40×128\n= P4 (stride 16)"];
+    b4 [label="Conv s2 + C2f\n20×20×256"];
+    sppf [label="SPPF\n(pooling multi-échelle)\n20×20×256\n= P5 (stride 32)"];
+    b0 -> b1 -> b2 -> b3 -> b4 -> sppf;
+  }
+
+  subgraph cluster_neck { label="NECK — PAN-FPN (fusion multi-échelle)"; style="rounded,dashed"; color="#C77C0E"; fontcolor="#C77C0E"; fontsize=12;
+    node [fillcolor="#FBE9CF"];
+    up1 [label="Upsample ×2 + Concat(P4)\nC2f → 40×40×128"];
+    up2 [label="Upsample ×2 + Concat(P3)\nC2f → 80×80×64"];
+    dn1 [label="Conv s2 + Concat\nC2f → 40×40×128"];
+    dn2 [label="Conv s2 + Concat(P5)\nC2f → 20×20×256"];
+  }
+
+  subgraph cluster_head { label="HEAD — Pose (découplée, sans ancres)"; style="rounded,dashed"; color="#2E8B57"; fontcolor="#2E8B57"; fontsize=12;
+    node [fillcolor="#D7F0E1"];
+    h3 [label="Tête P3 80×80\n(petites personnes)"];
+    h4 [label="Tête P4 40×40\n(personnes moyennes)"];
+    h5 [label="Tête P5 20×20\n(grandes personnes)"];
+    br [shape=record, fillcolor="#FFFFFF", label="{Pour chaque cellule (8 400 au total)|{ Boîte\n4 × 16 (DFL) | Classe\n« personne » | Points clés\n17 × (x, y, conf) }}"];
+  }
+
+  post [label="Post-traitement\nseuil de confiance + NMS\n→ N personnes", fillcolor="#EEEEEE"];
+  out  [label="Sortie par personne\nboîte + score\n17 points (x, y, confiance)", fillcolor="#F3DDE8", color="#A0436E"];
+
+  input -> b0;
+  {rank=same; b2; up2;} {rank=same; b3; up1;}
+  b3 -> up1 [style=dashed]; sppf -> up1; up1 -> up2; b2 -> up2 [style=dashed];
+  up2 -> dn1; up1 -> dn1 [style=dashed]; dn1 -> dn2; sppf -> dn2 [style=dashed];
+  up2 -> h3; dn1 -> h4; dn2 -> h5;
+  h3 -> br; h4 -> br; h5 -> br;
+  br -> post -> out;
+}

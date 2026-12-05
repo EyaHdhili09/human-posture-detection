@@ -1,0 +1,89 @@
+{
+  "image": "bus.jpg",
+  "keypoints": {
+    "nose": [
+      143.8,
+      443.5
+    ],
+    "left_eye": [
+      149.1,
+      435.2
+    ],
+    "right_eye": [
+      133.7,
+      434.7
+    ],
+    "left_ear": null,
+    "right_ear": [
+      107.3,
+      439.0
+    ],
+    "left_shoulder": [
+      163.2,
+      494.3
+    ],
+    "right_shoulder": [
+      88.7,
+      496.4
+    ],
+    "left_elbow": [
+      191.3,
+      561.6
+    ],
+    "right_elbow": [
+      115.7,
+      572.1
+    ],
+    "left_wrist": [
+      157.4,
+      537.6
+    ],
+    "right_wrist": [
+      149.5,
+      565.3
+    ],
+    "left_hip": [
+      156.2,
+      641.2
+    ],
+    "right_hip": [
+      98.2,
+      642.8
+    ],
+    "left_knee": [
+      182.2,
+      750.8
+    ],
+    "right_knee": [
+      90.5,
+      759.1
+    ],
+    "left_ankle": [
+      189.3,
+      852.2
+    ],
+    "right_ankle": [
+      72.6,
+      867.0
+    ]
+  },
+  "confidence": {
+    "nose": 0.9834,
+    "left_eye": 0.9026,
+    "right_eye": 0.9725,
+    "left_ear": 0.4235,
+    "right_ear": 0.8832,
+    "left_shoulder": 0.988,
+    "right_shoulder": 0.9944,
+    "left_elbow": 0.9423,
+    "right_elbow": 0.9838,
+    "left_wrist": 0.9081,
+    "right_wrist": 0.9681,
+    "left_hip": 0.9963,
+    "right_hip": 0.9976,
+    "left_knee": 0.9922,
+    "right_knee": 0.9955,
+    "left_ankle": 0.9649,
+    "right_ankle": 0.9755
+  }
+}

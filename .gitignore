@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+*.cache
+runs/
+weights/*.pt
+!weights/yolov8n-pose.pt
+results/demo/
