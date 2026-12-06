@@ -103,7 +103,7 @@ def normalize_detections(
     for kp, conf in zip(keypoints, confidence):
         if not kp:
             continue
-        kp = {k: (float(v[0]), float(v[1])) for k, v in kp.items()}
+        kp = {k: (float(v[0]), float(v[1])) if v is not None else None for k, v in kp.items()}
         if conf is None:
             conf = {k: 1.0 for k in kp}
         people.append((kp, dict(conf)))
