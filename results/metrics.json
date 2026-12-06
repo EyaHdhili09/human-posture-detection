@@ -1,0 +1,615 @@
+{
+  "variants": {
+    "n": {
+      "summary": {
+        "task": "pose",
+        "parameters": 3295470,
+        "parameters_M": 3.3,
+        "modules": 250,
+        "num_keypoints": 17,
+        "keypoint_shape": [
+          17,
+          3
+        ],
+        "strides": [
+          8,
+          16,
+          32
+        ],
+        "classes": {
+          "0": "person"
+        }
+      },
+      "evaluation": {
+        "val": {
+          "num_images": 4,
+          "num_gt_persons": 14,
+          "num_predictions": 13,
+          "AP": 0.4347,
+          "AP50": 0.6436,
+          "AP75": 0.505,
+          "AP_per_threshold": {
+            "0.50": 0.6436,
+            "0.55": 0.6436,
+            "0.60": 0.6436,
+            "0.65": 0.5743,
+            "0.70": 0.5743,
+            "0.75": 0.505,
+            "0.80": 0.2871,
+            "0.85": 0.2871,
+            "0.90": 0.1485,
+            "0.95": 0.0396
+          },
+          "recall@0.5": 0.6429,
+          "mean_oks_matched": 0.7237,
+          "oks_per_keypoint": {
+            "nose": 0.791,
+            "left_eye": 0.91,
+            "right_eye": 0.811,
+            "left_ear": 0.691,
+            "right_ear": 0.632,
+            "left_shoulder": 0.829,
+            "right_shoulder": 0.8,
+            "left_elbow": 0.757,
+            "right_elbow": 0.777,
+            "left_wrist": 0.432,
+            "right_wrist": 0.829,
+            "left_hip": 0.733,
+            "right_hip": 0.701,
+            "left_knee": 0.797,
+            "right_knee": 0.828,
+            "left_ankle": 0.779,
+            "right_ankle": 0.745
+          },
+          "PCK@0.2": 0.9798,
+          "PCK@0.2_per_keypoint": {
+            "nose": 1.0,
+            "left_eye": 1.0,
+            "right_eye": 1.0,
+            "left_ear": 1.0,
+            "right_ear": 1.0,
+            "left_shoulder": 1.0,
+            "right_shoulder": 1.0,
+            "left_elbow": 1.0,
+            "right_elbow": 1.0,
+            "left_wrist": 0.75,
+            "right_wrist": 1.0,
+            "left_hip": 1.0,
+            "right_hip": 0.875,
+            "left_knee": 1.0,
+            "right_knee": 1.0,
+            "left_ankle": 1.0,
+            "right_ankle": 1.0
+          },
+          "mean_inference_ms": 80.51,
+          "per_image": [
+            {
+              "image": "000000000110.jpg",
+              "gt": 8,
+              "pred": 8,
+              "mean_oks": 0.669,
+              "inference_ms": 90.5
+            },
+            {
+              "image": "000000000113.jpg",
+              "gt": 3,
+              "pred": 3,
+              "mean_oks": 0.859,
+              "inference_ms": 72.8
+            },
+            {
+              "image": "000000000136.jpg",
+              "gt": 2,
+              "pred": 1,
+              "mean_oks": 0.701,
+              "inference_ms": 76.9
+            },
+            {
+              "image": "000000000151.jpg",
+              "gt": 1,
+              "pred": 1,
+              "mean_oks": null,
+              "inference_ms": 81.9
+            }
+          ]
+        },
+        "train": {
+          "num_images": 4,
+          "num_gt_persons": 7,
+          "num_predictions": 8,
+          "AP": 0.7792,
+          "AP50": 1.0,
+          "AP75": 1.0,
+          "AP_per_threshold": {
+            "0.50": 1.0,
+            "0.55": 1.0,
+            "0.60": 1.0,
+            "0.65": 1.0,
+            "0.70": 1.0,
+            "0.75": 1.0,
+            "0.80": 0.8119,
+            "0.85": 0.6898,
+            "0.90": 0.2409,
+            "0.95": 0.0495
+          },
+          "recall@0.5": 1.0,
+          "mean_oks_matched": 0.8734,
+          "oks_per_keypoint": {
+            "nose": 0.971,
+            "left_eye": 0.943,
+            "right_eye": 0.902,
+            "left_ear": 0.902,
+            "right_ear": 0.862,
+            "left_shoulder": 0.962,
+            "right_shoulder": 0.931,
+            "left_elbow": 0.786,
+            "right_elbow": 0.891,
+            "left_wrist": 0.702,
+            "right_wrist": 0.884,
+            "left_hip": 0.937,
+            "right_hip": 0.97,
+            "left_knee": 0.931,
+            "right_knee": 0.687,
+            "left_ankle": 0.774,
+            "right_ankle": 0.747
+          },
+          "PCK@0.2": 0.9891,
+          "PCK@0.2_per_keypoint": {
+            "nose": 1.0,
+            "left_eye": 1.0,
+            "right_eye": 1.0,
+            "left_ear": 1.0,
+            "right_ear": 1.0,
+            "left_shoulder": 1.0,
+            "right_shoulder": 1.0,
+            "left_elbow": 1.0,
+            "right_elbow": 1.0,
+            "left_wrist": 1.0,
+            "right_wrist": 1.0,
+            "left_hip": 1.0,
+            "right_hip": 1.0,
+            "left_knee": 1.0,
+            "right_knee": 0.75,
+            "left_ankle": 1.0,
+            "right_ankle": 1.0
+          },
+          "mean_inference_ms": 81.02,
+          "per_image": [
+            {
+              "image": "000000000036.jpg",
+              "gt": 1,
+              "pred": 1,
+              "mean_oks": 0.893,
+              "inference_ms": 92.8
+            },
+            {
+              "image": "000000000049.jpg",
+              "gt": 2,
+              "pred": 2,
+              "mean_oks": 0.845,
+              "inference_ms": 81.9
+            },
+            {
+              "image": "000000000077.jpg",
+              "gt": 3,
+              "pred": 4,
+              "mean_oks": 0.875,
+              "inference_ms": 72.4
+            },
+            {
+              "image": "000000000086.jpg",
+              "gt": 1,
+              "pred": 1,
+              "mean_oks": 0.906,
+              "inference_ms": 77.0
+            }
+          ]
+        }
+      },
+      "ultralytics_val": {
+        "box_mAP50": 0.901,
+        "box_mAP50_95": 0.6626,
+        "pose_mAP50": 0.5281,
+        "pose_mAP50_95": 0.3476,
+        "speed_ms": {
+          "preprocess": 6.52,
+          "inference": 114.38,
+          "loss": 0.0,
+          "postprocess": 0.52
+        }
+      },
+      "speed": {
+        "variant": "n",
+        "imgsz": 640,
+        "device": "cpu",
+        "runs": 20,
+        "inference_ms_mean": 72.34,
+        "inference_ms_median": 71.55,
+        "inference_ms_std": 2.41,
+        "total_ms_mean": 75.32,
+        "fps": 13.3
+      }
+    },
+    "s": {
+      "summary": {
+        "task": "pose",
+        "parameters": 11626046,
+        "parameters_M": 11.63,
+        "modules": 250,
+        "num_keypoints": 17,
+        "keypoint_shape": [
+          17,
+          3
+        ],
+        "strides": [
+          8,
+          16,
+          32
+        ],
+        "classes": {
+          "0": "person"
+        }
+      },
+      "evaluation": {
+        "val": {
+          "num_images": 4,
+          "num_gt_persons": 14,
+          "num_predictions": 16,
+          "AP": 0.5144,
+          "AP50": 0.8226,
+          "AP75": 0.505,
+          "AP_per_threshold": {
+            "0.50": 0.8226,
+            "0.55": 0.8226,
+            "0.60": 0.6185,
+            "0.65": 0.6185,
+            "0.70": 0.6185,
+            "0.75": 0.505,
+            "0.80": 0.505,
+            "0.85": 0.4158,
+            "0.90": 0.2178,
+            "0.95": 0.0
+          },
+          "recall@0.5": 0.8571,
+          "mean_oks_matched": 0.7463,
+          "oks_per_keypoint": {
+            "nose": 0.817,
+            "left_eye": 0.791,
+            "right_eye": 0.833,
+            "left_ear": 0.741,
+            "right_ear": 0.606,
+            "left_shoulder": 0.839,
+            "right_shoulder": 0.889,
+            "left_elbow": 0.699,
+            "right_elbow": 0.694,
+            "left_wrist": 0.514,
+            "right_wrist": 0.91,
+            "left_hip": 0.737,
+            "right_hip": 0.739,
+            "left_knee": 0.898,
+            "right_knee": 0.772,
+            "left_ankle": 0.772,
+            "right_ankle": 0.878
+          },
+          "PCK@0.2": 0.9911,
+          "PCK@0.2_per_keypoint": {
+            "nose": 1.0,
+            "left_eye": 1.0,
+            "right_eye": 1.0,
+            "left_ear": 1.0,
+            "right_ear": 1.0,
+            "left_shoulder": 1.0,
+            "right_shoulder": 1.0,
+            "left_elbow": 1.0,
+            "right_elbow": 1.0,
+            "left_wrist": 1.0,
+            "right_wrist": 1.0,
+            "left_hip": 1.0,
+            "right_hip": 0.875,
+            "left_knee": 1.0,
+            "right_knee": 1.0,
+            "left_ankle": 1.0,
+            "right_ankle": 1.0
+          },
+          "mean_inference_ms": 206.29,
+          "per_image": [
+            {
+              "image": "000000000110.jpg",
+              "gt": 8,
+              "pred": 9,
+              "mean_oks": 0.72,
+              "inference_ms": 223.0
+            },
+            {
+              "image": "000000000113.jpg",
+              "gt": 3,
+              "pred": 3,
+              "mean_oks": 0.886,
+              "inference_ms": 174.9
+            },
+            {
+              "image": "000000000136.jpg",
+              "gt": 2,
+              "pred": 2,
+              "mean_oks": 0.718,
+              "inference_ms": 215.6
+            },
+            {
+              "image": "000000000151.jpg",
+              "gt": 1,
+              "pred": 2,
+              "mean_oks": 0.565,
+              "inference_ms": 211.7
+            }
+          ]
+        },
+        "train": {
+          "num_images": 4,
+          "num_gt_persons": 7,
+          "num_predictions": 8,
+          "AP": 0.7752,
+          "AP50": 1.0,
+          "AP75": 0.8119,
+          "AP_per_threshold": {
+            "0.50": 1.0,
+            "0.55": 1.0,
+            "0.60": 1.0,
+            "0.65": 1.0,
+            "0.70": 1.0,
+            "0.75": 0.8119,
+            "0.80": 0.5743,
+            "0.85": 0.5743,
+            "0.90": 0.5743,
+            "0.95": 0.2178
+          },
+          "recall@0.5": 1.0,
+          "mean_oks_matched": 0.8621,
+          "oks_per_keypoint": {
+            "nose": 0.957,
+            "left_eye": 0.913,
+            "right_eye": 0.88,
+            "left_ear": 0.821,
+            "right_ear": 0.942,
+            "left_shoulder": 0.968,
+            "right_shoulder": 0.928,
+            "left_elbow": 0.802,
+            "right_elbow": 0.933,
+            "left_wrist": 0.819,
+            "right_wrist": 0.896,
+            "left_hip": 0.94,
+            "right_hip": 0.958,
+            "left_knee": 0.743,
+            "right_knee": 0.732,
+            "left_ankle": 0.67,
+            "right_ankle": 0.712
+          },
+          "PCK@0.2": 0.9783,
+          "PCK@0.2_per_keypoint": {
+            "nose": 1.0,
+            "left_eye": 1.0,
+            "right_eye": 1.0,
+            "left_ear": 1.0,
+            "right_ear": 1.0,
+            "left_shoulder": 1.0,
+            "right_shoulder": 1.0,
+            "left_elbow": 1.0,
+            "right_elbow": 1.0,
+            "left_wrist": 1.0,
+            "right_wrist": 1.0,
+            "left_hip": 1.0,
+            "right_hip": 1.0,
+            "left_knee": 1.0,
+            "right_knee": 0.75,
+            "left_ankle": 1.0,
+            "right_ankle": 0.75
+          },
+          "mean_inference_ms": 225.92,
+          "per_image": [
+            {
+              "image": "000000000036.jpg",
+              "gt": 1,
+              "pred": 1,
+              "mean_oks": 0.959,
+              "inference_ms": 249.8
+            },
+            {
+              "image": "000000000049.jpg",
+              "gt": 2,
+              "pred": 3,
+              "mean_oks": 0.769,
+              "inference_ms": 246.5
+            },
+            {
+              "image": "000000000077.jpg",
+              "gt": 3,
+              "pred": 3,
+              "mean_oks": 0.877,
+              "inference_ms": 198.3
+            },
+            {
+              "image": "000000000086.jpg",
+              "gt": 1,
+              "pred": 1,
+              "mean_oks": 0.908,
+              "inference_ms": 209.1
+            }
+          ]
+        }
+      },
+      "ultralytics_val": {
+        "box_mAP50": 0.9208,
+        "box_mAP50_95": 0.7336,
+        "pose_mAP50": 0.8907,
+        "pose_mAP50_95": 0.4706,
+        "speed_ms": {
+          "preprocess": 5.28,
+          "inference": 307.7,
+          "loss": 0.0,
+          "postprocess": 0.4
+        }
+      },
+      "speed": {
+        "variant": "s",
+        "imgsz": 640,
+        "device": "cpu",
+        "runs": 20,
+        "inference_ms_mean": 200.9,
+        "inference_ms_median": 195.05,
+        "inference_ms_std": 13.27,
+        "total_ms_mean": 204.39,
+        "fps": 4.9
+      }
+    }
+  },
+  "speed_vs_imgsz": [
+    {
+      "variant": "n",
+      "imgsz": 320,
+      "device": "cpu",
+      "runs": 15,
+      "inference_ms_mean": 24.09,
+      "inference_ms_median": 24.08,
+      "inference_ms_std": 0.46,
+      "total_ms_mean": 26.23,
+      "fps": 38.1
+    },
+    {
+      "variant": "n",
+      "imgsz": 480,
+      "device": "cpu",
+      "runs": 15,
+      "inference_ms_mean": 48.15,
+      "inference_ms_median": 46.74,
+      "inference_ms_std": 3.44,
+      "total_ms_mean": 51.42,
+      "fps": 19.4
+    },
+    {
+      "variant": "n",
+      "imgsz": 640,
+      "device": "cpu",
+      "runs": 15,
+      "inference_ms_mean": 75.65,
+      "inference_ms_median": 74.88,
+      "inference_ms_std": 2.11,
+      "total_ms_mean": 78.84,
+      "fps": 12.7
+    },
+    {
+      "variant": "n",
+      "imgsz": 960,
+      "device": "cpu",
+      "runs": 15,
+      "inference_ms_mean": 172.47,
+      "inference_ms_median": 164.53,
+      "inference_ms_std": 12.7,
+      "total_ms_mean": 179.04,
+      "fps": 5.6
+    }
+  ],
+  "robustness": {
+    "image": "bus.jpg",
+    "rows": [
+      {
+        "condition": "originale",
+        "persons": 4,
+        "visible_kpts": 41,
+        "oks_vs_ref": 1.0
+      },
+      {
+        "condition": "sombre (x0.4)",
+        "persons": 4,
+        "visible_kpts": 38,
+        "oks_vs_ref": 0.971
+      },
+      {
+        "condition": "surexposée (+80)",
+        "persons": 4,
+        "visible_kpts": 44,
+        "oks_vs_ref": 0.949
+      },
+      {
+        "condition": "flou gaussien 15px",
+        "persons": 3,
+        "visible_kpts": 38,
+        "oks_vs_ref": 0.887
+      },
+      {
+        "condition": "bruit gaussien σ=25",
+        "persons": 4,
+        "visible_kpts": 38,
+        "oks_vs_ref": 0.951
+      },
+      {
+        "condition": "basse résolution (1/4)",
+        "persons": 3,
+        "visible_kpts": 38,
+        "oks_vs_ref": 0.949
+      },
+      {
+        "condition": "niveaux de gris",
+        "persons": 4,
+        "visible_kpts": 40,
+        "oks_vs_ref": 0.972
+      },
+      {
+        "condition": "miroir horizontal",
+        "persons": 4,
+        "visible_kpts": 40,
+        "oks_vs_ref": 0.917
+      }
+    ]
+  },
+  "visualisations": [
+    {
+      "image": "bus.jpg",
+      "persons": 4,
+      "inference_ms": 74.8
+    },
+    {
+      "image": "zidane.jpg",
+      "persons": 2,
+      "inference_ms": 70.4
+    },
+    {
+      "image": "000000000036.jpg",
+      "persons": 1,
+      "inference_ms": 79.9
+    },
+    {
+      "image": "000000000049.jpg",
+      "persons": 2,
+      "inference_ms": 79.2
+    },
+    {
+      "image": "000000000077.jpg",
+      "persons": 4,
+      "inference_ms": 75.6
+    },
+    {
+      "image": "000000000086.jpg",
+      "persons": 1,
+      "inference_ms": 79.4
+    },
+    {
+      "image": "000000000110.jpg",
+      "persons": 8,
+      "inference_ms": 91.0
+    },
+    {
+      "image": "000000000113.jpg",
+      "persons": 3,
+      "inference_ms": 64.4
+    },
+    {
+      "image": "000000000136.jpg",
+      "persons": 1,
+      "inference_ms": 72.6
+    },
+    {
+      "image": "000000000151.jpg",
+      "persons": 1,
+      "inference_ms": 75.0
+    }
+  ]
+}

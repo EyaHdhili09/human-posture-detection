@@ -1,26 +1,8 @@
-# Environnement Python
-.venv/
-venv/
 __pycache__/
 *.pyc
-.pytest_cache/
-
-# Données et modèles (trop lourds pour GitHub)
-data/
-datasets/
-*.pt
-*.pth
+.venv/
+*.cache
 runs/
-
-# Résultats générés automatiquement (on garde seulement les captures choisies)
-results/evaluation/
-
-# Éditeurs / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Secrets
-.env
-.streamlit/secrets.toml
+weights/*.pt
+!weights/yolov8n-pose.pt
+results/demo/

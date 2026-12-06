@@ -1,90 +1,100 @@
 # Human Posture Detection
 
-Détection et analyse des postures humaines à partir d'images :
-détection des articulations (YOLOv8-Pose), reconstruction du squelette,
-calcul des angles articulaires et classification de la posture
-(debout, assis, accroupi, penché, allongé).
+Détection et analyse des postures humaines à partir d'images (Python, PyTorch, YOLOv8 Pose, OpenCV, Streamlit).
 
-Technologies : Python, PyTorch, YOLOv8-Pose (Ultralytics), OpenCV, Streamlit.
-
-## Architecture
-
-```
-Image ──► [Partie A] detect_pose() ──► keypoints + confiance
-                                          │
-                                          ▼
-          [Partie B] angles.py ──► classification.py ──► posture
-                                          │
-                                          ▼
-                       app/streamlit_app.py (image + squelette + angles + posture)
-```
-
-| Dossier | Contenu | Responsable |
+| Partie | Responsable | Dossier |
 |---|---|---|
-| `detection/` | Modèle YOLOv8-Pose, inférence, évaluation (OKS) | Nada Bizid |
-| `analysis/` | Angles, classification, visualisation, données simulées, évaluation | Eya Hedhili |
-| `app/` | Interface Streamlit | Eya Hedhili |
-| `tests/` | Tests unitaires (pytest) | Les deux |
-| `results/` | Captures d'écran et résultats choisis | Les deux |
-| `docs/` | Contrat d'intégration, difficultés techniques | Les deux |
+| A — Détection des points clés (YOLOv8 Pose) | Personne 1 | `detection/` |
+| B — Angles, classification, interface Streamlit | Personne 2 | `analysis/`, `app/` |
 
 ## Installation
 
 ```bash
-git clone https://github.com/<organisation-ou-user>/human-posture-detection.git
-cd human-posture-detection
 python -m venv .venv
-# Windows : .venv\Scripts\activate     macOS/Linux : source .venv/bin/activate
+# Windows : .venv\Scripts\activate     Linux/Mac : source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Utilisation
+Les poids `yolov8n-pose.pt` sont dans `weights/`. Les autres tailles (`s`, `m`, `l`, `x`) sont téléchargées automatiquement au premier usage.
 
-```bash
-streamlit run app/streamlit_app.py      # interface (http://localhost:8501)
-pytest                                  # tests
-python -m analysis.evaluate --images data/test_images --out results/evaluation
+## Partie A — utilisation
+
+### Contrat avec la Partie B
+
+```python
+from detection import detect_pose
+
+keypoints, confidence = detect_pose(image)
 ```
 
-Sans le module `detection/inference.py`, l'application fonctionne en mode
-« Données simulées ».
+- **image** : chemin, tableau OpenCV (BGR), octets, `PIL.Image`, ou directement le fichier renvoyé par `st.file_uploader`.
+- **keypoints** : `{"left_shoulder": (x, y), ..., "left_ankle": None}`, avec les 17 points COCO et les coordonnées en pixels dans l'image d'origine (origine en haut à gauche, y vers le bas).
+- Un point vaut **`None`** si sa confiance est inférieure à 0,5 (articulation cachée ou hors de l'image). La Partie B doit ignorer les angles qui utilisent un point `None`.
+- **confidence** : `{"left_shoulder": 0.98, ...}` (entre 0 et 1).
+- Si aucune personne n'est détectée, la fonction renvoie deux dictionnaires vides `{}`, `{}`.
+- La liste des noms est dans `detection.KEYPOINT_NAMES`, et les noms français dans `KEYPOINT_NAMES_FR`.
 
-## Partie B — Analyse des postures
+Pour un exemple réel de sortie (utile comme mock data), voir `results/exemple_sortie_detect_pose.json`.
 
-### Angles calculés
+### Plusieurs personnes et visualisation
 
-| Mesure | Points utilisés | Interprétation |
-|---|---|---|
-| Genou | hanche – genou – cheville | 180° = jambe tendue |
-| Hanche | épaule – hanche – genou | 180° = corps droit |
-| Coude | épaule – coude – poignet | 180° = bras tendu |
-| Épaule | coude – épaule – hanche | 0° = bras le long du corps |
-| Inclinaison du tronc | milieu hanches → milieu épaules vs verticale | 0° = droit, 90° = couché |
-| Inclinaison des cuisses | milieu hanches → milieu genoux vs verticale | 0° = debout, ~90° = assis |
-| Rapport cuisse / tronc | longueurs apparentes | < 0,45 = cuisses vers la caméra |
+```python
+from detection import detect_poses, draw_skeleton, to_rgb
 
-Angle au point B : `θ = arccos( (BA · BC) / (|BA| · |BC|) )`.
-Un angle n'est calculé que si ses 3 points ont une confiance ≥ seuil (0,5 par défaut).
+result = detect_poses(image)          # PoseResult
+for p in result.persons:              # triées de la plus grande à la plus petite
+    print(p.person_id, p.score, p.bbox, p.keypoints)
 
-### Règles de classification (testées dans cet ordre)
+annotated = draw_skeleton(image_bgr, result.persons)
+st.image(to_rgb(annotated))           # dans Streamlit
+```
 
-| # | Posture | Condition |
-|---|---|---|
-| 1 | allongé | tronc ≥ 60° et jambes ≥ 60° par rapport à la verticale |
-| 2 | accroupi | genou ≤ 80° et hanche ≤ 110° |
-| 3 | assis (profil) | genou ≤ 135°, cuisse ≥ 45°, tronc ≤ 45° |
-| 4 | assis (face) | rapport cuisse/tronc ≤ 0,45 et tronc ≤ 45° |
-| 5 | penché | tronc ≥ 30° et genou ≥ 140° |
-| 6 | debout | genou ≥ 150° et tronc ≤ 30° |
-| – | indéterminé | aucune règle, ou keypoints essentiels manquants |
+Pour Streamlit, il faut créer le détecteur une seule fois :
 
-Les seuils sont regroupés dans `analysis/classification.py::THRESHOLDS`.
+```python
+@st.cache_resource
+def get_model():
+    from detection import PoseDetector
+    return PoseDetector(variant="n")   # ou "s", plus précis mais 3x plus lent
 
-## Résultats
+result = get_model().predict(uploaded_file)
+```
 
-_À compléter : captures d'écran, matrice de confusion, exactitude par classe._
+### Scripts
 
-## Auteurs
+```bash
+python -m detection.run_demo data/test_images/            # images annotées + JSON → results/demo
+python -m detection.run_experiments --data datasets/coco8-pose --yaml datasets/coco8-pose.yaml --images data/test_images
+python -m detection.make_figures                           # graphiques → docs/figures
+pytest tests/ -v
+```
 
-- Nada Bizid — Computer Vision & Deep Learning (Partie A)
-- Eya Hedhili — Posture Analysis & Application (Partie B)
+Pour `--yaml`, il faut d'abord indiquer à Ultralytics où se trouve le dossier des datasets :
+`yolo settings datasets_dir=<chemin>/datasets`
+
+## Structure
+
+```
+detection/
+  keypoints.py       17 points COCO, squelette, sigmas OKS
+  model.py           chargement / configuration de YOLOv8 Pose
+  inference.py       detect_pose, detect_poses, PoseDetector  ← interface publique
+  visualization.py   dessin des squelettes
+  evaluation.py      OKS, AP, PCK, vitesse, robustesse
+  run_demo.py / run_experiments.py / make_figures.py
+datasets/coco8-pose  8 images COCO annotées (évaluation)
+data/test_images     images de test supplémentaires
+results/             metrics.json, visualisations/
+docs/figures/        schéma d'architecture et graphiques
+tests/               tests unitaires
+```
+
+## Évaluation complète sur COCO val2017 (optionnelle)
+
+Nos mesures utilisent coco8-pose (8 images). Pour reproduire les chiffres officiels sur les 5 000 images de COCO val2017 :
+
+```bash
+yolo pose val model=weights/yolov8n-pose.pt data=coco-pose.yaml
+```
+
+Attention : le script de téléchargement de `coco-pose.yaml` récupère tout COCO 2017 (environ 20 Go).
