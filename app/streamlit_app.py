@@ -85,10 +85,6 @@ def main():
         min_conf = st.slider("Seuil de confiance des keypoints", 0.0, 1.0, 0.5, 0.05,
                              help="Les points avec une confiance inférieure sont ignorés.")
         st.divider()
-        if DETECTOR_AVAILABLE:
-            st.success("Modèle de détection chargé (detection/inference.py)")
-        else:
-            st.warning("Modèle de détection pas encore disponible : mode simulé.")
 
     image_bgr, keypoints, confidence = None, None, None
 
