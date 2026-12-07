@@ -4,8 +4,8 @@ Détection et analyse des postures humaines à partir d'images (Python, PyTorch,
 
 | Partie | Responsable | Dossier |
 |---|---|---|
-| A — Détection des points clés (YOLOv8 Pose) | Personne 1 | `detection/` |
-| B — Angles, classification, interface Streamlit | Personne 2 | `analysis/`, `app/` |
+| A — Détection des points clés (YOLOv8 Pose) | Nada Bizid | `detection/` |
+| B — Angles, classification, interface Streamlit | Eya Hedhili | `analysis/`, `app/` |
 
 ## Installation
 
@@ -16,6 +16,38 @@ pip install -r requirements.txt
 ```
 
 Les poids `yolov8n-pose.pt` sont dans `weights/`. Les autres tailles (`s`, `m`, `l`, `x`) sont téléchargées automatiquement au premier usage.
+
+## Lancer l'application
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Le navigateur s'ouvre sur http://localhost:8501. Importez une photo (ou choisissez une image d'exemple) :
+l'application détecte **toutes les personnes**, dessine leur squelette avec les angles, et affiche pour chacune
+sa posture et les raisons de ce choix. Le curseur « Seuil de confiance » règle quels points du corps sont utilisés.
+Le mode « Données simulées » fonctionne sans modèle (squelettes générés à partir d'angles connus).
+
+## Partie B — analyse des postures
+
+| Fichier | Rôle |
+|---|---|
+| `analysis/keypoints.py` | format des 17 points COCO, conversion des sorties de la Partie A |
+| `analysis/angles.py` | angles articulaires (genou, hanche, coude, épaule) et inclinaisons tronc / cuisse / jambe |
+| `analysis/classification.py` | règles : debout, assis (profil et face), accroupi, penché, allongé, indéterminé |
+| `analysis/visualization.py` | dessin du squelette, des angles et de l'étiquette de posture |
+| `analysis/mock_data.py` | poses simulées pour tester sans modèle |
+| `app/streamlit_app.py` | interface utilisateur |
+
+Les règles sont testées dans l'ordre : allongé → accroupi → assis (profil) → assis (face) → penché → debout.
+Les seuils sont regroupés dans `THRESHOLDS` (`analysis/classification.py`). Une articulation n'est utilisée
+que si ses trois points ont une confiance ≥ seuil ; sinon la posture peut être « indéterminé ».
+
+## Tests
+
+```bash
+pytest -q
+```
 
 ## Partie A — utilisation
 
@@ -86,6 +118,9 @@ datasets/coco8-pose  8 images COCO annotées (évaluation)
 data/test_images     images de test supplémentaires
 results/             metrics.json, visualisations/
 docs/figures/        schéma d'architecture et graphiques
+analysis/            Partie B : angles, classification, visualisation
+app/                 application Streamlit
+.streamlit/          thème de l'application
 tests/               tests unitaires
 ```
 

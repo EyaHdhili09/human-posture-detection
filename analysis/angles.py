@@ -70,7 +70,7 @@ def midpoint(a: Point, b: Point) -> Point:
 
 
 def _visible(name: str, keypoints: Keypoints, confidence: Confidence, min_conf: float) -> bool:
-    return name in keypoints and confidence.get(name, 1.0) >= min_conf
+    return keypoints.get(name) is not None and confidence.get(name, 1.0) >= min_conf
 
 
 def _mid_or_single(left: str, right: str, kp: Keypoints, conf: Confidence, min_conf: float) -> Optional[Point]:

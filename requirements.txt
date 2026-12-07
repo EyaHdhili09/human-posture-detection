@@ -7,4 +7,5 @@ pillow>=10.0
 matplotlib>=3.7
 pytest>=7.0
 # Partie B
-streamlit>=1.30
+streamlit>=1.50
+pandas>=2.0

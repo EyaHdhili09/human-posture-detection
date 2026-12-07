@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from analysis.classification import classify_from_features, classify_posture
+from analysis.classification import POSTURES, classify_from_features, classify_posture
 from analysis.keypoints import COCO_KEYPOINTS, from_yolo_array, normalize_detections
 from analysis.mock_data import blank_canvas, make_front_sitting_pose, make_mock_pose
 from analysis.visualization import draw_pose
@@ -73,3 +73,19 @@ def test_draw_pose_returns_image_of_same_shape():
     out = draw_pose(img, kp, conf, {"left_knee": 180.0}, "debout", person_id=1)
     assert out.shape == img.shape
     assert not np.array_equal(out, img)  # quelque chose a été dessiné
+
+
+def test_missing_keypoints_as_none_do_not_crash():
+    """detect_pose (Partie A) renvoie None pour un point non fiable : rien ne doit planter,
+    même avec un seuil de confiance plus bas que celui du détecteur."""
+    from analysis.visualization import draw_pose
+    from analysis.mock_data import blank_canvas
+    kp, conf = make_mock_pose("debout")
+    kp = dict(kp)
+    kp["left_knee"] = None
+    conf = dict(conf)
+    conf["left_knee"] = 0.2
+    people = normalize_detections(kp, conf)
+    res = classify_posture(*people[0], min_conf=0.1)
+    assert res.label in POSTURES
+    draw_pose(blank_canvas(), people[0][0], people[0][1], res.features, res.label, person_id=1, min_conf=0.1)

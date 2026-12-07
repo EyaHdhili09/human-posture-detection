@@ -17,6 +17,15 @@ COLOR_RIGHT = (0, 128, 255)    # orange
 COLOR_CENTER = (0, 200, 0)     # vert
 COLOR_TEXT = (20, 20, 20)
 LABEL_BG = (60, 60, 200)
+# Couleur de l'étiquette selon la posture (BGR), identique aux couleurs de l'application
+POSTURE_COLORS = {
+    "debout": (227, 113, 0),
+    "assis": (237, 58, 124),
+    "accroupi": (178, 145, 8),
+    "penché": (12, 88, 234),
+    "allongé": (74, 163, 22),
+    "indéterminé": (128, 114, 107),
+}
 
 ANGLES_TO_DRAW = ["left_knee", "right_knee", "left_hip", "right_hip", "left_elbow", "right_elbow"]
 
@@ -46,7 +55,7 @@ def draw_pose(
     thick = max(2, int(3 * scale))
 
     def ok(name):
-        return name in keypoints and confidence.get(name, 1.0) >= min_conf
+        return keypoints.get(name) is not None and confidence.get(name, 1.0) >= min_conf
 
     def pt(name):
         x, y = keypoints[name]
@@ -85,7 +94,8 @@ def draw_pose(
             (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 2)
             x0 = int(min(max(0, min(xs)), max(0, w - tw - 8)))  # l'étiquette reste dans l'image
             y0 = int(max(th + 8, min(ys) - 12))
-            cv2.rectangle(img, (x0, y0 - th - 8), (x0 + tw + 8, y0 + 4), LABEL_BG, -1)
+            bg = POSTURE_COLORS.get(label, LABEL_BG)
+            cv2.rectangle(img, (x0, y0 - th - 8), (x0 + tw + 8, y0 + 4), bg, -1)
             cv2.putText(img, text, (x0 + 4, y0 - 2), cv2.FONT_HERSHEY_SIMPLEX, font_scale,
                         (255, 255, 255), 2, cv2.LINE_AA)
     return img
