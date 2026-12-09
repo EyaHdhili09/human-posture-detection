@@ -38,6 +38,10 @@ THRESHOLDS = {
     # debout : jambes tendues, tronc vertical
     "stand_knee_min": 150.0,
     "stand_trunk_max": 30.0,
+    # debout : jambes (hanche -> cheville) proches de la verticale
+    "stand_leg_max": 30.0,
+    # assis au sol : jambes allongées au sol (horizontales) mais tronc relevé
+    "floor_sit_leg_min": 60.0,
 }
 
 
@@ -84,7 +88,17 @@ def classify_from_features(features: Dict[str, Optional[float]], t: Dict[str, fl
             features,
         )
 
-    # 3. Assis (profil)
+    # 3. Assis au sol, jambes tendues : jambes horizontales, tronc relevé
+    #    (sinon l'angle du genou ~170° ferait croire à « debout »)
+    if leg is not None and leg >= t["floor_sit_leg_min"] and trunk < t["lying_trunk_min"]:
+        return PostureResult(
+            "assis",
+            [f"Jambes au sol, presque horizontales ({_fmt(leg)} ≥ {t['floor_sit_leg_min']:.0f}°)",
+             f"Tronc relevé ({_fmt(trunk)} < {t['lying_trunk_min']:.0f}°) → assis par terre"],
+            features,
+        )
+
+    # 3 bis. Assis (profil)
     if (knee <= t["sit_knee_max"] and thigh is not None and thigh >= t["sit_thigh_min"]
             and trunk <= t["sit_trunk_max"]):
         return PostureResult(
@@ -115,10 +129,12 @@ def classify_from_features(features: Dict[str, Optional[float]], t: Dict[str, fl
         )
 
     # 6. Debout
-    if knee >= t["stand_knee_min"] and trunk <= t["stand_trunk_max"]:
+    if (knee >= t["stand_knee_min"] and trunk <= t["stand_trunk_max"]
+            and (leg is None or leg <= t["stand_leg_max"])):
         return PostureResult(
             "debout",
             [f"Jambes tendues ({_fmt(knee)} ≥ {t['stand_knee_min']:.0f}°)",
+             f"Jambes verticales ({_fmt(leg)} ≤ {t['stand_leg_max']:.0f}°)",
              f"Tronc vertical ({_fmt(trunk)} ≤ {t['stand_trunk_max']:.0f}°)"],
             features,
         )

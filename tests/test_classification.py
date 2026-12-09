@@ -89,3 +89,11 @@ def test_missing_keypoints_as_none_do_not_crash():
     res = classify_posture(*people[0], min_conf=0.1)
     assert res.label in POSTURES
     draw_pose(blank_canvas(), people[0][0], people[0][1], res.features, res.label, person_id=1, min_conf=0.1)
+
+
+def test_assis_au_sol_jambes_tendues():
+    """Assis par terre, jambes tendues : genou ~170° mais jambes horizontales -> assis, pas debout."""
+    from analysis.classification import classify_from_features
+    feats = {"knee_angle": 170.0, "hip_angle": 70.0, "trunk_inclination": 23.0,
+             "thigh_inclination": 85.0, "leg_inclination": 86.0, "thigh_trunk_ratio": 0.9}
+    assert classify_from_features(feats).label == "assis"
